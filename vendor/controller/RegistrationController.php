@@ -1,8 +1,8 @@
 <?php
-// require_once __DIR__ . "/../model/connection.php";
-// require_once __DIR__ . "/../model/create.php";
-// $db = new mydb();
-// $conn = $db->openConn();
+require_once __DIR__ . "/../model/connection.php";
+require_once __DIR__ . "/../model/create.php";
+$db = new mydb();
+$conn = $db->openConn();
 
 $errors = [];
 $success = false;
@@ -134,33 +134,31 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $filename = time() . "_" . basename($_FILES["myfile"]["name"]);
         $destination = $uploadDir . $filename;
         if (move_uploaded_file($_FILES["myfile"]["tmp_name"], $destination)) {
-            // $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-            // $result = createUser(
-            //     $conn,
-            //     "users",
-            //     $fullName,
-            //     $email,
-            //     $hashedPassword,
-            //     $phone,
-            //     $studentId,
-            //     $filename,
-            //     $businessName,
-            //     $vendorType,
-            //     $productCategory,
-            //     $address,
-            //     $description
-            // );
-            // if ($result) {
-            //     $success = true;
-            //     header("Location: ../view/registration-success.php");
-            //     exit;
-            // } else {
-            //     unlink($destination);
-            //     $errors["database"] = "Registration failed. Email may already exist.";
-            // }
-            //!SECTION temporary code 
-            $success = true;
-            header("Location: ../view/registration-success.php");
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            $result = createUser(
+                $conn,
+                "users",
+                $fullName,
+                $email,
+                $hashedPassword,
+                $phone,
+                $studentId,
+                $filename,
+                $businessName,
+                $vendorType,
+                $productCategory,
+                $address,
+                $description
+            );
+            if ($result) {
+                $success = true;
+                header("Location: ../view/registration-success.php");
+                exit;
+            } else {
+                unlink($destination);
+                $errors["database"] = "Registration failed. Email may already exist.";
+            }
+
             exit;
         } else {
             $errors["file"] = "Unable to upload the file.";
