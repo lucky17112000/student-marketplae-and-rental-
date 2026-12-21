@@ -1,9 +1,27 @@
 <?php
 
-// /profile update
-function updateProfile($conn, $id, $name, $phone, $filename)
-{
-    $stmt = $conn->prepare("UPDATE users SET name=?,phone=?,filename=? WHERE user_id=? AND role='admin'");
-    $stmt->bind_param("sssi", $name, $phone, $filename, $id);
-    return $stmt->execute();
+// Profile Update
+function updateProfile(
+    $conn,
+    $id,
+    $name,
+    $phone,
+    $filename
+) {
+    $id = (int) $id;
+
+    $name = $conn->real_escape_string($name);
+    $phone = $conn->real_escape_string($phone);
+    $filename = $conn->real_escape_string($filename);
+
+    $sql = "UPDATE admin
+
+            SET
+                name = '$name',
+                phone = '$phone',
+                filename = '$filename'
+
+            WHERE common_user_id = $id";
+
+    return $conn->query($sql);
 }
