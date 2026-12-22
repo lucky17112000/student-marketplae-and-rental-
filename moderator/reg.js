@@ -1,121 +1,87 @@
-const form = document.getElementById("regForm");
+// /validation
+const regForm = document.getElementById("regForm");
+const passwordForm = document.getElementById("passwordForm");
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault(); // stop form from submitting
+function checkPassword() {
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm_password").value;
 
-    // Clear previous messages
-    clearErrors();
-
-    // Get values
-    let name = document.getElementById("fullname").value.trim();
-    let username = document.getElementById("username").value.trim();
-    let email = document.getElementById("email").value.trim();
-    let phone = document.getElementById("phone").value.trim();
-    let department = document.getElementById("department").value.trim();
-    let studentId = document.getElementById("student_id").value.trim();
-    let password = document.getElementById("password").value;
-    let confirmPassword = document.getElementById("confirm_password").value;
-    let terms = document.getElementById("terms").checked;
-
-    let isValid = true;
-
-    //  Name Validation
-    if (name === "") {
-        showError("nameError", "Full Name cannot be empty");
-        isValid = false;
-    } else if (!/^[A-Za-z\s]+$/.test(name)) {
-        showError("nameError", "Name should contain only letters");
-        isValid = false;
+    if (password.length < 8 || password.length > 72 || !/\d/.test(password)) {
+        return "Use 8-72 characters and at least one number.";
     }
 
-    //  Username Validation
-    if (username === "") {
-        showError("usernameError", "Username cannot be empty");
-        isValid = false;
-    } else if (username.length < 4) {
-        showError("usernameError", "Username must be at least 4 characters");
-        isValid = false;
+    if (password !== confirm) {
+        return "Passwords do not match.";
     }
 
-    //  Email Validation
-if (email === "") {
-    showError("emailError", "Email cannot be empty");
-    isValid = false;
-} else if (!/^[a-zA-Z0-9._%+-]+@student\.aiub\.edu$/.test(email)) {
-    showError("emailError", "Please enter a valid AIUB student email (@student.aiub.edu)");
-    isValid = false;
+    return "";
 }
 
-    // Phone Validation
-    if (phone === "") {
-        showError("phoneError", "Phone number cannot be empty");
-        isValid = false;
-    } else if (!/^\d{11}$/.test(phone)) {
-        showError("phoneError", "Phone must be 11 digits only");
-        isValid = false;
-    }
+// /registration
+function validateRegistration() {
+    const name = document.getElementById("fullname").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const department = document.getElementById("department").value.trim();
+    const studentId = document.getElementById("student_id").value.trim();
+    let error = "";
 
-    // Department Validation (optional)
-if (department !== "" && !/^[A-Za-z\s&.\-]+$/.test(department)) {
-    showError("departmentError", "Department should contain only letters");
-    isValid = false;
-}
-
-// Student ID Validation 
-if (studentId === "") {
-    showError("studentIdError", "Student ID cannot be empty");
-    isValid = false;
-} else if (!/^[0-9\-]{5,15}$/.test(studentId)) {
-    showError("studentIdError", "Student ID can contain only digits and dashes (5-15 characters)");
-    isValid = false;
-}
-
-    // Password Validation
-    if (password === "") {
-        showError("passwordError", "Password cannot be empty");
-        isValid = false;
-  } else if (password.length < 6) {
-    showError("passwordError", "Password must be at least 6 characters");
-        isValid = false;
-    } else if (!/\d/.test(password)) {
-        showError("passwordError", "Password must contain at least one number");
-        isValid = false;
-    }
-
-    // Confirm Password
-    if (confirmPassword === "") {
-        showError("confirmError", "Please confirm your password");
-        isValid = false;
-    } else if (password !== confirmPassword) {
-        showError("confirmError", "Passwords do not match");
-        isValid = false;
-    }
-
-    //  Terms Checkbox
-    if (!terms) {
-        showError("termsError", "You must agree to the Terms and Conditions");
-        isValid = false;
-    }
-
-    // Final Result
-    if (isValid) {
-        document.getElementById("formMessage").innerHTML = "Registration Successful!";
-        document.getElementById("formMessage").style.color = "green";
+    if (!/^[A-Za-z ]{2,100}$/.test(name)) {
+        error = "Name must contain letters and spaces.";
+    } else if (!/^[A-Za-z0-9_]{4,20}$/.test(username)) {
+        error = "Enter a username of 4-20 letters, numbers or underscores.";
+    } else if (!/^[^\s@]+@student\.aiub\.edu$/i.test(email)) {
+        error = "Enter your AIUB student email.";
+    } else if (!/^01[3-9]\d{8}$/.test(phone)) {
+        error = "Enter a valid Bangladeshi mobile number.";
+    } else if (department && !/^[A-Za-z &.\-]+$/.test(department)) {
+        error = "Enter a valid department.";
+    } else if (!/^\d{2}-\d{5}-\d$/.test(studentId)) {
+        error = "Use student ID format 22-12345-1.";
     } else {
-        document.getElementById("formMessage").innerHTML = "Please fix the errors above.";
-        document.getElementById("formMessage").style.color = "red";
+        error = checkPassword();
     }
-});
 
-// Helper functions
-function showError(id, message) {
-    document.getElementById(id).innerHTML = message;
+    document.getElementById("formMessage").textContent = error;
+    return error;
 }
 
-function clearErrors() {
-    let errors = document.querySelectorAll(".error");
-    errors.forEach(function(error) {
-        error.innerHTML = "";
+if (regForm) {
+    regForm.addEventListener("input", validateRegistration);
+    regForm.addEventListener("submit", function(event) {
+        if (validateRegistration()) {
+            event.preventDefault();
+        }
     });
-    document.getElementById("formMessage").innerHTML = "";
+}
+
+// /password
+if (passwordForm) {
+    passwordForm.addEventListener("input", function() {
+        document.getElementById("formMessage").textContent = checkPassword();
+    });
+
+    passwordForm.addEventListener("submit", function(event) {
+        const error = checkPassword();
+        document.getElementById("formMessage").textContent = error;
+
+        if (error) {
+            event.preventDefault();
+        }
+    });
+}
+
+// /search
+const search = document.getElementById("search");
+
+if (search) {
+    search.addEventListener("input", function() {
+        const value = search.value.toLowerCase();
+        const rows = document.querySelectorAll("#records tbody tr");
+
+        rows.forEach(function(row) {
+            row.style.display = row.textContent.toLowerCase().includes(value) ? "" : "none";
+        });
+    });
 }

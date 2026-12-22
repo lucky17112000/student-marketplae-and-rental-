@@ -7,13 +7,13 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     font-size: 16px;
-    background-color: #f2f5f9;
+    background-color: #f1f5f9;
     color: #263445;
 }
 
 .site-header {
     position: relative;
-    background-color: #203b5c;
+    background-color: #123047;
     color: white;
     padding: 25px;
     text-align: center;
@@ -28,12 +28,11 @@ body {
     margin: 5px 0;
 }
 
-
 .navbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: #142940;
+    background-color: #123047;
     text-align: center;
     padding: 10px;
 }
@@ -46,14 +45,13 @@ body {
 }
 
 .navbar a:hover {
-    background-color: #315fbd;
+    background-color: #087f5b;
 }
 
 .navbar a.active {
-    background-color: #4ba99d;
+    background-color: #0d9488;
     color: black;
 }
-
 
 .main-content {
     width: 90%;
@@ -69,7 +67,7 @@ body {
 .main-content h2 {
     margin: 0;
     text-align: center;
-    color: #203b5c;
+    color: #123047;
     font-size: 26px;
     padding: 0px 0px;
     top: 0px;
@@ -81,7 +79,6 @@ body {
     color: #68778a;
 }
 
-
 .registration-form fieldset {
     margin-bottom: 20px;
     padding: 15px;
@@ -90,11 +87,10 @@ body {
 }
 
 .registration-form legend {
-    color: #203b5c;
+    color: #123047;
     font-size: 17px;
     font-weight: bold;
 }
-
 
 .registration-form label {
     display: block;
@@ -102,7 +98,6 @@ body {
     margin-bottom: 5px;
     font-weight: bold;
 }
-
 
 .input-field {
     display: block;
@@ -114,9 +109,8 @@ body {
 }
 
 .input-field:hover {
-    border-color: #315fbd;
+    border-color: #087f5b;
 }
-
 
 #terms {
     width: 16px;
@@ -134,7 +128,6 @@ body {
     font-weight: normal;
 }
 
-
 .form-buttons {
     display: flex;
     justify-content: center;
@@ -150,12 +143,12 @@ body {
 }
 
 .submit-button {
-    background-color: #315fbd;
+    background-color: #087f5b;
     color: white;
 }
 
 .submit-button:hover {
-    background-color: #23478f;
+    background-color: #066548;
 }
 
 .reset-button {
@@ -167,9 +160,8 @@ body {
     background-color: #dce4ee;
 }
 
-
 .site-footer {
-    background-color: #203b5c;
+    background-color: #123047;
     color: white;
     text-align: center;
     padding: 20px;
@@ -184,10 +176,29 @@ body {
     color: white;
 }
 
-
 #validationMessage {
     margin: 18px 15px 0;
     text-align: center;
     font-weight: bold;
     line-height: 1.5;
 }
+
+/* PHP Validation Error Messages */
+
+.error {
+    display: block;
+    color: #b42318;
+    font-size: 13px;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+/* Success Message */
+
+#validationMessage {
+    color: #16703b;
+}
+
+.registration-form { padding: 20px 25px; }
+.input-field:focus { outline: 2px solid #99f6e4; border-color: #0d9488; }
+@media (max-width: 600px) { .registration-form { padding: 12px; } .site-header h1 { font-size: 22px; } }
