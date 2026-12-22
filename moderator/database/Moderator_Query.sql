@@ -1,4 +1,4 @@
--- /shared-login
+
 CREATE DATABASE IF NOT EXISTS `campus-marketplace` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS `campus-marketplace`.common_table (
  user_id INT AUTO_INCREMENT PRIMARY KEY,
